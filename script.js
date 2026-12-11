@@ -1,73 +1,61 @@
+let secretNumber;
 let attemptsLeft = 5;
 
-async function startGame() {
-    try {
-        const response = await fetch("/api/start");
-        const data = await response.json();
+function startGame() {
+    secretNumber = Math.floor(Math.random() * 100) + 1;
+    attemptsLeft = 5;
 
-        attemptsLeft = 5;
+    document.getElementById("attempts").innerText = attemptsLeft;
+    document.getElementById("message").innerText =
+        "Game started! Guess a number between 1 and 100.";
 
-        document.getElementById("attempts").innerText = 5;
-        document.getElementById("message").innerText = data.message;
-        document.getElementById("guessInput").value = "";
-        document.getElementById("guessButton").disabled = false;
-
-    } catch (error) {
-        document.getElementById("message").innerText =
-            "Cannot connect to Java backend!";
-    }
+    document.getElementById("guessInput").value = "";
+    document.getElementById("guessInput").disabled = false;
+    document.getElementById("guessButton").disabled = false;
 }
 
-async function checkGuess() {
+function checkGuess() {
+    const input = document.getElementById("guessInput");
+    const guess = Number(input.value);
+    const message = document.getElementById("message");
 
-    let guess = Number(
-        document.getElementById("guessInput").value
-    );
-
-    let message = document.getElementById("message");
-
-    if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
-        message.innerText = "Enter a number from 1 to 100!";
+    if (input.value === "" || !Number.isInteger(guess) ||
+        guess < 1 || guess > 100) {
+        message.innerText = "Enter a number between 1 and 100.";
         return;
     }
 
-    if (attemptsLeft <= 0) {
-        return;
+    attemptsLeft--;
+    document.getElementById("attempts").innerText = attemptsLeft;
+
+    if (guess === secretNumber) {
+        message.innerText = "Congratulations! You guessed correctly!";
+        endGame();
+    } else if (attemptsLeft === 0) {
+        message.innerText = "Game Over! The number was " + secretNumber;
+        endGame();
+    } else if (guess < secretNumber) {
+        message.innerText = "Too low! Try a higher number.";
+    } else {
+        message.innerText = "Too high! Try a lower number.";
     }
 
-    try {
-        const response = await fetch("/api/guess", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ guess: guess })
-        });
+    input.value = "";
+}
 
-        const data = await response.json();
+function endGame() {
+    document.getElementById("guessInput").disabled = true;
+    document.getElementById("guessButton").disabled = true;
+}
 
-        message.innerText = data.message;
+document.getElementById("guessButton").addEventListener("click", checkGuess);
 
-        attemptsLeft = data.attemptsLeft;
-
-        document.getElementById("attempts").innerText =
-            attemptsLeft;
-
-        if (
-            data.message.includes("won") ||
-            data.message.includes("Game over")
-        ) {
-            document.getElementById("guessButton").disabled = true;
-        }
-
-    } catch (error) {
-        message.innerText = "Error connecting to backend!";
+document.getElementById("guessInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkGuess();
     }
-}
+});
 
-async function restartGame() {
-    await startGame();
-}
+document.getElementById("playAgainButton").addEventListener("click", startGame);
 
-// Automatically start the game when webpage loads
 startGame();

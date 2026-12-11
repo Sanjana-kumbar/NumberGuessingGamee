@@ -15,9 +15,8 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
 
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress("0.0.0.0", 8080), 0);
-
+       int port = Integer.parseInt(System.getenv().getOrDefault("PORT" , "8080"));
+       HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port),0);
         // Start Game API
         server.createContext("/api/start", exchange -> {
 

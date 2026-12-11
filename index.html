@@ -1,50 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Number Guessing Game</title>
-
     <link rel="stylesheet" href="style.css">
-
-    <script src="script.js" defer></script>
 </head>
-
 <body>
 
     <div class="game-container">
-
         <h1>Number Guessing Game</h1>
 
-        <p class="subtitle">
-            Guess a number between 1 and 100
-        </p>
+        <p>Guess a number between 1 and 100</p>
 
-        <div class="game-box">
+        <h3>Enter Your Guess</h3>
 
-            <h2>Enter Your Guess</h2>
+        <input type="number" id="guessInput"
+               min="1" max="100" placeholder="Enter number">
 
-            <input
-                type="number"
-                id="guessInput"
-                placeholder="Enter number"
-                min="1"
-                max="100"
-            >
+        <button id="guessButton">Guess</button>
 
-            <button id="guessButton" onclick="checkGuess()">
-                GUESS
-            </button>
+        <p id="message">Game started! Make your guess.</p>
 
-            <p id="message">Good luck!</p>
+        <p>Attempts Left: <span id="attempts">5</span></p>
 
-            <p>Attempts Left: <span id="attempts">5</span></p>
-
-            <button id="restartButton" onclick="restartGame()">
-                PLAY AGAIN
-            </button>
-
-        </div>
-
+        <button id="playAgainButton">Play Again</button>
     </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
